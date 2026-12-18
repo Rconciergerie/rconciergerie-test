@@ -1,3 +1,5 @@
-# Adresses courtes du site (Netlify). Créé le 28/11/2026 : rconciergerie.fr/menage ouvre le formulaire de candidature des prestataires de ménage.
-/menage   https://script.google.com/macros/s/AKfycbyOl00RTZDXPzBpFZBZwS4A1UAKfUZ55vcFV5Z2ZR2I9RXZE8jSxz10d-uayvndyDX2/exec   302
-/m%C3%A9nage   https://script.google.com/macros/s/AKfycbyOl00RTZDXPzBpFZBZwS4A1UAKfUZ55vcFV5Z2ZR2I9RXZE8jSxz10d-uayvndyDX2/exec   302
+# Adresses courtes du site (Netlify).
+# Depuis le 17/12/2026, rconciergerie.fr/menage est une vraie page du site (menage.html) :
+# le formulaire de candidature des prestataires de ménage n'est plus une page Google.
+# L'écriture avec accent y renvoie.
+/m%C3%A9nage   /menage   301

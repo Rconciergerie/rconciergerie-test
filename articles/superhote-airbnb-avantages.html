@@ -349,6 +349,21 @@ footer{padding:40px 24px 32px;border-top:1px solid var(--border);}
 .rc-band-r .rc-socials{margin-top:4px;padding-top:14px;border-top:1px solid rgba(13,13,18,0.07);}
 @media(max-width:768px){.rc-band{grid-template-columns:1fr;}.rc-band-l{padding:30px 24px;}.rc-band-r{padding:24px;}.rc-band-wrap{padding:30px 16px 110px;}.rc-band-btn{width:100%;justify-content:center;white-space:nowrap;font-size:0.9rem;padding:15px 16px;}}
 </style>
+<style id="rc-onglet-menage">
+/* Ajout du 17/12/2026 : onglet « Devenir prestataire ménage ». Le menu a un lien de plus :
+   en dessous de 1220 px de large il se replie derrière les trois traits (au lieu de déborder). */
+@media(max-width:1220px){
+  .nav-links{display:none;}
+  .nav-links.nav-open{display:flex;flex-direction:column;position:fixed;top:70px;left:50%;transform:translateX(-50%);
+    background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    border-radius:18px;padding:16px 24px;gap:4px;border:1px solid rgba(13,13,18,0.07);
+    box-shadow:0 8px 30px rgba(0,0,0,0.1);z-index:199;width:264px;}
+  .nav-links.nav-open a{padding:10px 0;border-bottom:1px solid rgba(13,13,18,0.07);font-size:0.9rem;}
+  .nav-links.nav-open a:last-child{border-bottom:none;}
+  .nav-hamburger{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
+  .nav-hamburger span{display:block;width:22px;height:2px;background:#0D0D12;border-radius:2px;}
+}
+</style>
 </head>
 <body>
 <nav>
@@ -365,6 +380,7 @@ footer{padding:40px 24px 32px;border-top:1px solid var(--border);}
     <a href="/checklist-equipement">Checklist</a>
     <a href="/#faq">Questions</a>
     <a href="/articles" class="nav-active">Articles</a>
+    <a href="/menage">Devenir prestataire ménage</a>
   </div>
   <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('nav-open')" aria-label="Menu">
     <span></span><span></span><span></span>

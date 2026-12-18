@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devenir prestataire de ménage · R Conciergerie</title>
+<meta name="description" content="Équipes et sociétés de ménage en Seine-et-Marne : proposez vos services à R Conciergerie pour des logements en location courte durée (Airbnb et Booking). Candidature en 3 minutes.">
+<link rel="canonical" href="https://rconciergerie.fr/menage">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Devenir prestataire de ménage · R Conciergerie">
+<meta property="og:description" content="Équipes et sociétés de ménage en Seine-et-Marne : proposez vos services à R Conciergerie. Candidature en 3 minutes.">
+<meta property="og:url" content="https://rconciergerie.fr/menage">
+<meta property="og:image" content="https://rconciergerie.fr/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --purple:#5B2FD4; --fg:#0D0D12; --border:rgba(13,13,18,.07); --grad:linear-gradient(135deg,#5B2FD4 0%,#0A8F82 100%);
+  --violet:#5B2FD4; --teal:#0A8F82; --fond:#F8F8FA; --texte:#0D0D12;
+  --mute:rgba(13,13,18,0.52); --bord:rgba(13,13,18,0.08); --champ:rgba(13,13,18,0.14);
+  --violet-soft:rgba(91,47,212,0.09); --teal-soft:rgba(10,143,130,0.09);
+  --degrade:linear-gradient(135deg,#5B2FD4 0%,#0A8F82 100%);
+  --erreur:#B3261E;
+}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Outfit',sans-serif;background:var(--fond);color:var(--texte);line-height:1.6;min-height:100vh;position:relative;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(circle at 10% 8%, rgba(91,47,212,.16) 0%, rgba(91,47,212,.09) 16%, rgba(91,47,212,.00) 42%),
+    radial-gradient(circle at 92% 88%, rgba(10,143,130,.16) 0%, rgba(10,143,130,.08) 18%, rgba(10,143,130,.00) 44%);}
+
+/* NAV */
+nav{
+  position:fixed;top:14px;left:50%;transform:translateX(-50%);
+  z-index:200;display:flex;align-items:center;gap:20px;
+  padding:12px 18px 12px 24px;
+  background:rgba(255,255,255,0.78);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
+  border-radius:60px;border:1px solid var(--border);
+  box-shadow:0 8px 30px rgba(0,0,0,0.07);white-space:nowrap;
+}
+body{padding-top:80px;}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:1rem;letter-spacing:-.01em;}
+.nav-logo-img{height:2.3rem;width:auto;object-fit:cover;object-position:center;}
+.nav-logo span{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-links{display:flex;gap:20px;}
+.nav-links a{color:#0D0D12;text-decoration:none;font-size:0.8rem;font-weight:500;opacity:0.4;transition:opacity 0.2s;}
+.nav-links a:link,.nav-links a:visited{color:#0D0D12;text-decoration:none;}
+.nav-links a:hover{opacity:1;}
+.nav-hamburger{display:none;}
+.nav-cta{
+  padding:10px 22px;background:var(--fg);color:#fff;border:none;border-radius:50px;
+  font-family:'Outfit',sans-serif;font-size:0.8rem;font-weight:600;cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;
+  transition:all 0.25s;
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(13,13,18,0.2);}
+@media(max-width:768px){
+  nav{gap:10px;padding:10px 12px 10px 14px;max-width:calc(100vw - 16px);}
+  .nav-logo span{font-size:0.88rem;}
+  .nav-logo-img{height:1.9rem;}
+  .nav-cta{padding:8px 14px;font-size:0.75rem;}
+  .nav-links{display:none;}
+  .nav-links.nav-open{display:flex;flex-direction:column;position:fixed;top:70px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.96);backdrop-filter:blur(20px);border-radius:16px;border:1px solid var(--border);padding:12px 20px;z-index:199;width:220px;}
+  .nav-links.nav-open a{padding:10px 0;border-bottom:1px solid var(--border);font-size:0.9rem;}
+  .nav-links.nav-open a:last-child{border-bottom:none;}
+  .nav-hamburger{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
+  .nav-hamburger span{display:block;width:22px;height:2px;background:var(--fg);border-radius:2px;}
+}
+
+.nav-links a.nav-active{opacity:1;color:var(--purple);font-weight:600;}
+
+/* PAGE */
+.wrap{max-width:900px;margin:0 auto;padding:44px 24px 70px}
+.col{max-width:640px;margin:0 auto}
+
+/* En-tête */
+.logo-row{display:flex;justify-content:center;margin-bottom:30px}
+.logo-pill{display:inline-flex;align-items:center;background:rgba(255,255,255,0.78);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
+  border-radius:60px;padding:10px 22px;border:1px solid rgba(13,13,18,0.07);box-shadow:0 6px 24px rgba(0,0,0,0.07)}
+h1{font-weight:800;font-size:clamp(28px,5vw,40px);letter-spacing:-0.03em;text-align:center;line-height:1.15}
+h1 span{background:var(--degrade);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:var(--mute);font-size:17px;margin:14px auto 0;max-width:520px}
+.obligatoire{text-align:center;font-weight:600;font-size:15.5px;color:var(--violet);background:var(--violet-soft);border-radius:14px;padding:10px 18px;margin:22px auto 0;max-width:520px}
+.duree{display:flex;justify-content:center;margin:16px 0 34px}
+.duree span{background:var(--teal-soft);color:var(--teal);font-weight:600;font-size:14px;padding:6px 16px;border-radius:60px}
+
+/* Cartes de section */
+.carte{background:#fff;border:1.5px solid var(--bord);border-radius:22px;padding:28px 28px 8px;box-shadow:0 10px 34px rgba(13,13,18,0.05);margin-bottom:20px}
+.carte-tete{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.num{width:34px;height:34px;flex:none;border-radius:11px;background:var(--degrade);color:#fff;font-weight:700;font-size:15px;
+  display:flex;align-items:center;justify-content:center}
+.carte-tete h2{font-size:19px;font-weight:700;letter-spacing:-0.01em}
+.intro{color:var(--mute);font-size:15px;margin:4px 0 6px}
+.champ{padding:16px 0 20px;border-top:1px solid var(--bord)}
+.carte-tete + .champ, .intro + .champ{border-top:none}
+.carte-tete + .duo > .champ:first-child{border-top:none}
+@media(min-width:601px){.carte-tete + .duo > .champ{border-top:none}}
+.lib{display:block;font-weight:600;font-size:15.5px;margin-bottom:9px}
+.lib small{font-weight:400;color:var(--mute);font-size:14px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:600px){.duo{grid-template-columns:1fr}.carte{padding:24px 20px 6px}}
+
+input[type=text],input[type=email],input[type=tel],textarea{
+  width:100%;font-family:inherit;font-size:16px;color:var(--texte);background:#fff;
+  border:1.5px solid var(--champ);border-radius:14px;padding:12px 15px;outline:none;transition:border .15s,box-shadow .15s}
+input:focus,textarea:focus{border-color:var(--violet);box-shadow:0 0 0 3px var(--violet-soft)}
+textarea{min-height:90px;resize:vertical}
+::placeholder{color:rgba(13,13,18,0.32)}
+
+/* Choix en pilules */
+.pilules{display:flex;gap:8px;flex-wrap:wrap}
+.pilules input{position:absolute;opacity:0;pointer-events:none}
+.pilules label{cursor:pointer;padding:9px 20px;border-radius:60px;border:1.5px solid var(--champ);
+  font-weight:600;font-size:15px;background:#fff;transition:all .15s;user-select:none;-webkit-user-select:none}
+.pilules input:checked + label{background:var(--degrade);color:#fff;border-color:transparent}
+.pilules input:focus-visible + label{box-shadow:0 0 0 3px var(--violet-soft)}
+
+/* Curseur de distance */
+.curseur{display:flex;align-items:flex-start;gap:16px}
+.curseur-col{flex:1;padding-top:18px}
+.curseur input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;outline:none;
+  background:linear-gradient(90deg,#5B2FD4,#0A8F82) 0/var(--p,0%) 100% no-repeat,rgba(13,13,18,0.10)}
+.curseur input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;
+  border:2px solid var(--violet);box-shadow:0 3px 10px rgba(91,47,212,0.25);cursor:pointer}
+.curseur input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--violet);cursor:pointer}
+.curseur input.vierge::-webkit-slider-thumb{border-color:var(--champ);box-shadow:none}
+.curseur input.vierge::-moz-range-thumb{border-color:var(--champ)}
+.km{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--mute)}
+.km input{width:70px;text-align:center}
+.graduation{display:flex;justify-content:space-between;margin-top:10px;padding:0 6px;font-size:12.5px;color:var(--mute)}
+.graduation span{width:14px;text-align:center}
+.invalide .km input{border-color:var(--erreur)}
+
+/* Tarifs */
+.tout-compris{background:var(--violet-soft);border-radius:14px;padding:12px 16px;font-size:14.5px;margin:6px 0 4px}
+.tout-compris strong{color:var(--violet)}
+.tarif{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid var(--bord)}
+.tarif:first-of-type{border-top:none}
+.tarif .t-nom{font-weight:600;font-size:15.5px}
+.tarif .t-nom small{display:block;font-weight:400;color:var(--mute);font-size:13.5px}
+.prix{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--mute)}
+.prix input{width:104px;text-align:right}
+
+/* Conditions */
+.cond{display:flex;gap:13px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--bord);cursor:pointer}
+.cond:first-of-type{border-top:none}
+.cond input{position:absolute;opacity:0;pointer-events:none}
+.case{width:24px;height:24px;flex:none;border-radius:8px;border:1.5px solid var(--champ);background:#fff;margin-top:1px;
+  display:flex;align-items:center;justify-content:center;transition:all .15s}
+.case::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);opacity:0}
+.cond input:checked + .case{background:var(--degrade);border-color:transparent}
+.cond input:checked + .case::after{opacity:1}
+.cond input:focus-visible + .case{box-shadow:0 0 0 3px var(--violet-soft)}
+.cond .txt{font-size:15.5px}
+.tout-cocher{background:none;border:none;font-family:inherit;color:var(--violet);font-weight:600;font-size:14.5px;cursor:pointer;padding:4px 0 10px}
+
+/* Erreurs */
+.invalide input[type=text],.invalide input[type=email],.invalide input[type=tel]{border-color:var(--erreur)}
+.invalide .pilules label,.invalide .case{border-color:var(--erreur)}
+.msg{display:none;color:var(--erreur);font-size:13.5px;font-weight:500;margin-top:7px}
+.invalide .msg{display:block}
+
+/* Envoi */
+.consent{margin-top:4px}
+.envoi{text-align:center;margin-top:30px}
+button.envoyer{font-family:inherit;font-size:17px;font-weight:700;color:#fff;cursor:pointer;border:none;width:100%;max-width:360px;
+  padding:16px 30px;border-radius:60px;background:var(--degrade);box-shadow:0 12px 30px rgba(91,47,212,0.28);transition:transform .15s,box-shadow .15s}
+button.envoyer:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(91,47,212,0.34)}
+button.envoyer:disabled{opacity:.55;cursor:wait;transform:none}
+.err-globale{display:none;margin-top:14px;color:var(--erreur);font-weight:600}
+
+/* Merci */
+#merci{display:none;text-align:center;background:#fff;border:1.5px solid var(--bord);border-radius:22px;padding:56px 28px;box-shadow:0 10px 34px rgba(13,13,18,0.05)}
+#merci .coche{width:70px;height:70px;margin:0 auto 20px;border-radius:50%;background:var(--degrade);display:flex;align-items:center;justify-content:center;color:#fff;font-size:32px;font-weight:700}
+#merci h2{font-size:25px;font-weight:800;letter-spacing:-0.02em;margin-bottom:8px}
+#merci p{color:var(--mute);max-width:440px;margin:0 auto}
+
+/* PIED DE PAGE (celui du site) */
+footer{border-top:1px solid var(--border);padding:24px;text-align:center;font-size:.8rem;color:rgba(13,13,18,.45);}
+footer a{color:var(--purple);text-decoration:none;font-weight:500;}
+footer a:hover{text-decoration:underline;}
+@media(max-width:600px){nav{padding:12px 16px;}.wrap{padding:30px 16px 60px}}
+@media(max-width:480px){
+  nav{gap:10px;padding:10px 12px 10px 14px;max-width:calc(100vw - 16px);}
+  .nav-logo span{font-size:0.88rem;}
+  .nav-logo-img{height:1.9rem;}
+  .nav-cta{padding:8px 14px;font-size:0.75rem;}
+}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/brands.min.css">
+<style id="rc-v12-commun">
+/* Ajouts du 28/09/2026 : bouton WhatsApp flottant, réseaux sociaux, encadré de fin */
+.rc-wa{position:fixed;top:17px;right:24px;z-index:400;display:flex;align-items:center;text-decoration:none;}
+.rc-wa-bub{width:52px;height:52px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:27px;box-shadow:0 8px 24px rgba(37,211,102,0.35);border:3px solid #fff;transition:transform .2s;}
+.rc-wa:hover .rc-wa-bub{transform:scale(1.06);}
+.rc-wa-lbl{position:absolute;top:60px;right:0;white-space:nowrap;background:#fff;color:#0D0D12;border:1px solid rgba(13,13,18,0.07);border-radius:50px;padding:8px 13px;font-family:'Outfit',sans-serif;font-size:0.8rem;font-weight:600;box-shadow:0 8px 20px rgba(0,0,0,0.08);opacity:0;transform:translateY(-4px);transition:all .2s;pointer-events:none;}
+.rc-wa:hover .rc-wa-lbl{opacity:1;transform:none;}
+@media(max-width:1100px){.rc-wa{right:14px;}}
+@media(max-width:768px){.rc-wa{top:auto;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));}.rc-wa-lbl{display:none;}
+ .rc-wa.rc-wa-haut{bottom:calc(84px + env(safe-area-inset-bottom));}}
+.rc-socials{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:0.8rem;color:rgba(13,13,18,0.45);font-weight:600;}
+.rc-socials a{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(13,13,18,0.07);display:flex;align-items:center;justify-content:center;color:#0D0D12;font-size:17px;text-decoration:none;background:#fff;transition:all .2s;}
+.rc-socials a:hover{border-color:rgba(91,47,212,0.35);color:#5B2FD4;}
+.rc-socials.rc-sombre{justify-content:center;color:rgba(255,255,255,0.55);margin-top:22px;position:relative;}
+.rc-socials.rc-sombre a{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.18);color:#fff;}
+.rc-band-wrap{max-width:900px;margin:0 auto;padding:40px 24px 80px;}
+.rc-band{display:grid;grid-template-columns:1.1fr 1fr;background:#fff;border:1.5px solid rgba(91,47,212,0.15);border-radius:28px;overflow:hidden;box-shadow:0 24px 50px rgba(91,47,212,0.08);}
+.rc-band-l{padding:36px 34px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(135deg,rgba(91,47,212,.06),rgba(10,143,130,.06));}
+.rc-band-l h2{font-size:1.5rem;font-weight:800;letter-spacing:-0.02em;line-height:1.2;margin:0;color:#0D0D12;}
+.rc-band-l p{color:rgba(13,13,18,0.55);font-size:0.9rem;margin:10px 0 0;line-height:1.6;}
+.rc-band-btn{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:15px 26px;border-radius:14px;background:linear-gradient(135deg,#5B2FD4 0%,#0A8F82 100%);color:#fff;font-weight:700;font-size:0.95rem;text-decoration:none;box-shadow:0 8px 28px rgba(91,47,212,0.28);transition:opacity .2s,transform .2s;}
+.rc-band-btn:hover{opacity:.9;transform:translateY(-2px);}
+.rc-band-r{padding:30px 32px;display:flex;flex-direction:column;justify-content:center;gap:14px;}
+.rc-ck{display:flex;gap:10px;align-items:flex-start;font-size:0.88rem;}
+.rc-ck-ic{width:24px;height:24px;border-radius:50%;background:rgba(10,143,130,0.09);color:#0A8F82;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.72rem;flex:none;}
+.rc-ck b{display:block;font-weight:700;color:#0D0D12;}
+.rc-ck small{color:rgba(13,13,18,0.45);font-size:0.8rem;}
+.rc-band-r .rc-socials{margin-top:4px;padding-top:14px;border-top:1px solid rgba(13,13,18,0.07);}
+@media(max-width:768px){.rc-band{grid-template-columns:1fr;}.rc-band-l{padding:30px 24px;}.rc-band-r{padding:24px;}.rc-band-wrap{padding:30px 16px 110px;}.rc-band-btn{width:100%;justify-content:center;white-space:nowrap;font-size:0.9rem;padding:15px 16px;}}
+</style>
+<style id="rc-onglet-menage">
+/* Ajout du 17/12/2026 : onglet « Devenir prestataire ménage ». Le menu a un lien de plus :
+   en dessous de 1220 px de large il se replie derrière les trois traits (au lieu de déborder). */
+@media(max-width:1220px){
+  .nav-links{display:none;}
+  .nav-links.nav-open{display:flex;flex-direction:column;position:fixed;top:70px;left:50%;transform:translateX(-50%);
+    background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    border-radius:18px;padding:16px 24px;gap:4px;border:1px solid rgba(13,13,18,0.07);
+    box-shadow:0 8px 30px rgba(0,0,0,0.1);z-index:199;width:264px;}
+  .nav-links.nav-open a{padding:10px 0;border-bottom:1px solid rgba(13,13,18,0.07);font-size:0.9rem;}
+  .nav-links.nav-open a:last-child{border-bottom:none;}
+  .nav-hamburger{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
+  .nav-hamburger span{display:block;width:22px;height:2px;background:#0D0D12;border-radius:2px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">
+    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDE4MCAxODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNUIyRkQ0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzBBOEY4MiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMzIiIHk9IjMyIiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjExNiIgcng9IjI0IgogICAgdHJhbnNmb3JtPSJyb3RhdGUoNDUgOTAgOTApIiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHRleHQgeD0iOTAiIHk9IjEyMiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMTAwIiBmb250LXdlaWdodD0iYm9sZCIKICAgIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5SPC90ZXh0Pgo8L3N2Zz4=" alt="Logo R Conciergerie" class="nav-logo-img">
+    <span>Conciergerie</span>
+  </a>
+  <div class="nav-links">
+    <a href="/">Accueil</a>
+    <a href="/#avis-proprietaires">Avis</a>
+    <a href="/#pourquoi">Pourquoi</a>
+    <a href="/#services">Notre offre</a>
+    <a href="/#tarif">Tarif</a>
+    <a href="/checklist-equipement">Checklist</a>
+    <a href="/#faq">Questions</a>
+    <a href="/articles">Articles</a>
+    <a href="/menage" class="nav-active">Devenir prestataire ménage</a>
+  </div>
+  <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('nav-open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="nav-cta" href="/#contact">Estimer mes revenus</a>
+</nav>
+
+<div class="wrap"><div class="col">
+
+  <h1>Candidature <span>prestataire de ménage</span></h1>
+  <p class="obligatoire">Toutes les questions sont obligatoires : sans réponse complète, la candidature ne pourra pas être envoyée.</p>
+  <div class="duree"><span>3 minutes environ</span></div>
+
+  <form id="candidature" novalidate>
+
+    <!-- 1. Société -->
+    <section class="carte">
+      <div class="carte-tete"><div class="num">1</div><h2>Votre société</h2></div>
+      <div class="duo">
+        <div class="champ" data-champ="societe"><label class="lib" for="societe">Nom de la société</label>
+          <input type="text" id="societe" name="societe" autocomplete="organization"><p class="msg">Merci d'indiquer le nom de la société.</p></div>
+        <div class="champ" data-champ="responsable"><label class="lib" for="responsable">Nom et prénom du responsable</label>
+          <input type="text" id="responsable" name="responsable" autocomplete="name"><p class="msg">Merci d'indiquer le nom du responsable.</p></div>
+      </div>
+      <div class="champ" data-champ="siret"><label class="lib" for="siret">Numéro SIRET ou SIREN <small>(14 ou 9 chiffres)</small></label>
+        <input type="text" id="siret" name="siret" inputmode="numeric" placeholder="123 456 789 00012"><p class="msg">Le SIRET compte 14 chiffres, le SIREN 9.</p></div>
+      <div class="champ" data-champ="whatsapp"><label class="lib" for="whatsapp">Téléphone WhatsApp</label>
+        <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" placeholder="06 12 34 56 78"><p class="msg">Merci d'indiquer un numéro valide.</p></div>
+    </section>
+
+    <!-- 2. Zone -->
+    <section class="carte">
+      <div class="carte-tete"><div class="num">2</div><h2>Votre zone d'intervention</h2></div>
+      <div class="champ" data-champ="ville"><label class="lib" for="ville">Votre ville de départ</label>
+        <input type="text" id="ville" name="ville" autocomplete="address-level2" placeholder="Ex. : Pontault-Combault"><p class="msg">Merci d'indiquer votre ville.</p></div>
+      <div class="champ" data-champ="rayon"><label class="lib" for="rayon-km">Jusqu'à quelle distance intervenez-vous ?</label>
+        <div class="curseur">
+          <div class="curseur-col">
+            <input type="range" id="rayon-curseur" min="0" max="50" step="1" value="0" aria-label="Distance en kilomètres" class="vierge">
+            <div class="graduation"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span></div>
+          </div>
+          <span class="km"><input type="text" id="rayon-km" name="rayon_km" inputmode="numeric" maxlength="2" placeholder="0"> km</span>
+        </div>
+        <p class="msg">Merci d'indiquer une distance entre 0 et 50 km.</p></div>
+      <div class="champ" data-champ="vehicule"><span class="lib">Êtes-vous véhiculé(e) ?</span>
+        <div class="pilules">
+          <input type="radio" id="v1" name="vehicule" value="Oui"><label for="v1">Oui</label>
+          <input type="radio" id="v2" name="vehicule" value="Non"><label for="v2">Non</label>
+        </div><p class="msg">Merci de répondre.</p></div>
+    </section>
+
+    <!-- 3. Expérience -->
+    <section class="carte">
+      <div class="carte-tete"><div class="num">3</div><h2>Votre expérience</h2></div>
+      <div class="champ" data-champ="experience"><span class="lib">Depuis quand faites-vous du ménage en location courte durée (Airbnb, Booking…) ?</span>
+        <div class="pilules">
+          <input type="radio" id="e0" name="experience" value="Jamais"><label for="e0">Jamais</label>
+          <input type="radio" id="e1" name="experience" value="Moins d'un an"><label for="e1">Moins d'un an</label>
+          <input type="radio" id="e2" name="experience" value="1 à 3 ans"><label for="e2">1 à 3 ans</label>
+          <input type="radio" id="e3" name="experience" value="Plus de 3 ans"><label for="e3">Plus de 3 ans</label>
+        </div><p class="msg">Merci de répondre.</p></div>
+      <div class="champ" data-champ="canape"><span class="lib">Avez-vous un appareil pour nettoyer les canapés et les tapis ?</span>
+        <div class="pilules">
+          <input type="radio" id="c1" name="canape" value="Oui"><label for="c1">Oui</label>
+          <input type="radio" id="c2" name="canape" value="Non"><label for="c2">Non</label>
+        </div><p class="msg">Merci de répondre.</p></div>
+    </section>
+
+    <!-- 4. Tarifs -->
+    <section class="carte">
+      <div class="carte-tete"><div class="num">4</div><h2>Vos tarifs par ménage</h2></div>
+      <p class="tout-compris"><strong>Prix TTC tout compris :</strong> ménage, linge de lit, linge de bain et consommables (café, gel douche, essuie-tout, papier toilette…).</p>
+      <div class="champ" data-champ="tarifs" style="padding-top:6px">
+        <div class="tarif"><span class="t-nom">Studio<small>1 couchage</small></span><span class="prix"><input type="text" name="tarif_studio" inputmode="decimal" aria-label="Tarif studio"> €</span></div>
+        <div class="tarif"><span class="t-nom">2 pièces<small>2 couchages</small></span><span class="prix"><input type="text" name="tarif_2p" inputmode="decimal" aria-label="Tarif 2 pièces"> €</span></div>
+        <div class="tarif"><span class="t-nom">3 pièces<small>3 couchages</small></span><span class="prix"><input type="text" name="tarif_3p" inputmode="decimal" aria-label="Tarif 3 pièces"> €</span></div>
+        <p class="msg">Merci d'indiquer les trois prix, en euros.</p>
+      </div>
+    </section>
+
+    <!-- 5. Conditions -->
+    <section class="carte">
+      <div class="carte-tete"><div class="num">5</div><h2>Nos conditions</h2></div>
+      <p class="intro">Merci de cocher chaque point pour confirmer votre accord.</p>
+      <div class="champ" data-champ="conditions" style="padding-top:4px">
+        <button type="button" class="tout-cocher" id="tout-cocher">Tout cocher</button>
+        <label class="cond"><input type="checkbox" name="cond" value="horaires"><span class="case"></span><span class="txt">Le logement est accessible de 11h à 16h et doit être prêt pour 17h, heure d'arrivée des voyageurs.</span></label>
+        <label class="cond"><input type="checkbox" name="cond" value="continuite"><span class="case"></span><span class="txt">Je suis disponible 365 jours par an et j'assure mon remplacement en cas d'empêchement.</span></label>
+        <label class="cond"><input type="checkbox" name="cond" value="checklist"><span class="case"></span><span class="txt">Je vérifie le logement avec la checklist fournie et signale tout problème, photo à l'appui.</span></label>
+        <label class="cond"><input type="checkbox" name="cond" value="photos"><span class="case"></span><span class="txt">J'envoie des photos à la fin de chaque ménage (WhatsApp possible).</span></label>
+        <label class="cond"><input type="checkbox" name="cond" value="reprise"><span class="case"></span><span class="txt">Je reprends sans frais un ménage non conforme.</span></label>
+        <label class="cond"><input type="checkbox" name="cond" value="attestations"><span class="case"></span><span class="txt">Je fournis mon attestation d'assurance professionnelle et mon attestation URSSAF.</span></label>
+        <label class="cond"><input type="checkbox" name="cond" value="facturation"><span class="case"></span><span class="txt">Je facture en fin de mois.</span></label>
+        <label class="cond"><input type="checkbox" name="cond" value="preavis"><span class="case"></span><span class="txt">Notre collaboration est sans durée fixe, avec un préavis de 30 jours de part et d'autre.</span></label>
+        <p class="msg">Merci de cocher chacune des conditions.</p>
+      </div>
+    </section>
+
+    <!-- 6. Commentaire -->
+    <section class="carte">
+      <div class="carte-tete"><div class="num">6</div><h2>Un mot à ajouter ?</h2></div>
+      <div class="champ"><label class="lib" for="commentaire">Votre message <small>(facultatif)</small></label>
+        <textarea id="commentaire" name="commentaire" placeholder="Ce que vous souhaitez nous dire sur vous ou votre équipe"></textarea></div>
+      <div class="champ consent" data-champ="rgpd">
+        <label class="cond"><input type="checkbox" name="rgpd" value="Oui"><span class="case"></span><span class="txt">J'accepte que R Conciergerie conserve ces informations pour étudier ma candidature.</span></label>
+        <p class="msg">Cet accord est nécessaire pour étudier votre candidature.</p>
+      </div>
+    </section>
+
+    <div class="envoi">
+      <button type="submit" class="envoyer" id="btn-envoyer">Envoyer ma candidature</button>
+      <p class="err-globale" id="err-globale">Merci de compléter les champs indiqués en rouge.</p>
+    </div>
+  </form>
+
+  <div id="merci">
+    <div class="coche">✓</div>
+    <h2>Merci, candidature reçue !</h2>
+    <p>Nous l'étudions avec attention et revenons vers vous rapidement, par WhatsApp.</p>
+  </div>
+
+</div></div>
+
+<footer>
+  <a href="/">Accueil</a> &nbsp;·&nbsp;
+  <a href="/articles">Articles</a> &nbsp;·&nbsp;
+  <strong>Devenir prestataire de ménage</strong> &nbsp;·&nbsp;
+  <a href="/confidentialite">Politique de confidentialité</a>
+  &nbsp;·&nbsp; © 2026 R Conciergerie
+
+  <div style="max-width:900px;margin:14px auto 0;font-size:.72rem;line-height:1.7;color:rgba(13,13,18,.45);">Éditeur du site : R-CONCIERGERIE (nom commercial R Conciergerie), société par actions simplifiée à associé unique au capital de 1 000 €<br>RCS Melun 990 295 057 · SIRET 990 295 057 00014<br>Siège social : Clos Arboretum, 1 bis rue de Paris, 77220 Gretz-Armainvilliers, France<br>Téléphone : 06 29 88 39 19 · Email : <a style="color:inherit;" href="mailto:vroy.conciergerie@gmail.com">vroy.conciergerie@gmail.com</a><br>Directeur de la publication : Vincent Roy<br>Hébergeur : Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis · Téléphone non communiqué par l'hébergeur (contact : <a style="color:inherit;" href="https://www.netlify.com/support/" target="_blank" rel="noopener">netlify.com/support</a>)<br>Médiateur de la consommation : Centre de Médiation de la Consommation des Conciliateurs de justice (CM2C), 49 rue de Ponthieu, 75008 Paris, <a style="color:inherit;" href="https://www.cm2c.net/" target="_blank" rel="noopener">www.cm2c.net</a></div>
+</footer>
+
+<a class="rc-wa" href="https://wa.me/33629883919?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20votre%20conciergerie." target="_blank" rel="noopener" aria-label="Nous écrire sur WhatsApp"><span class="rc-wa-lbl">Une question ? Écrivez-nous</span><span class="rc-wa-bub"><i class="fa-brands fa-whatsapp"></i></span></a>
+<script>
+/* Pastille WhatsApp : collée à droite du menu sur ordinateur, s'il y a la place */
+(function(){var w=document.querySelector('.rc-wa'),n=document.querySelector('nav');if(!w||!n)return;
+function place(){if(window.innerWidth<=768){w.style.left='';w.style.right='';return;}
+var r=n.getBoundingClientRect(),x=r.right+12;
+if(x+52<=window.innerWidth-8){w.style.left=x+'px';w.style.right='auto';w.style.top=(r.top+(r.height-52)/2)+'px';}
+else{w.style.left='';w.style.right='';w.style.top='';}}
+place();window.addEventListener('resize',place);window.addEventListener('load',place);})();
+</script>
+
+<script>
+(function(){
+  var POINT_D_ENVOI = 'https://script.google.com/macros/s/AKfycbyOl00RTZDXPzBpFZBZwS4A1UAKfUZ55vcFV5Z2ZR2I9RXZE8jSxz10d-uayvndyDX2/exec';
+  var form = document.getElementById('candidature');
+  var btn = document.getElementById('btn-envoyer');
+  var errGlobale = document.getElementById('err-globale');
+
+  function chiffres(v){ return (v || '').replace(/\D/g, ''); }
+  function valeur(nom){ var el = form.elements[nom]; return el ? (el.value || '').trim() : ''; }
+  function coche(nom){ return !!form.querySelector('input[name="' + nom + '"]:checked'); }
+  function prix(v){ var n = parseFloat((v || '').replace(',', '.').replace(/[^\d.]/g, '')); return isFinite(n) && n > 0 ? n : null; }
+
+  // Chaque règle : nom du bloc (data-champ) -> vrai si la réponse est bonne
+  var regles = {
+    societe:     function(){ return valeur('societe').length > 1; },
+    responsable: function(){ return valeur('responsable').length > 1; },
+    siret:       function(){ var n = chiffres(valeur('siret')).length; return n === 14 || n === 9; },
+    whatsapp:    function(){ var n = chiffres(valeur('whatsapp')); return n.length >= 9 && n.length <= 13; },
+    ville:       function(){ return valeur('ville').length > 1; },
+    rayon:       function(){ var v = valeur('rayon_km'); return v !== '' && /^\d+$/.test(v) && +v <= 50; },
+    vehicule:    function(){ return coche('vehicule'); },
+    experience:  function(){ return coche('experience'); },
+    canape:      function(){ return coche('canape'); },
+    tarifs:      function(){ return prix(valeur('tarif_studio')) && prix(valeur('tarif_2p')) && prix(valeur('tarif_3p')); },
+    conditions:  function(){ var t = form.querySelectorAll('input[name="cond"]'); for (var i = 0; i < t.length; i++) if (!t[i].checked) return false; return true; },
+    rgpd:        function(){ return coche('rgpd'); }
+  };
+
+  function verifier(nom){
+    var bloc = form.querySelector('[data-champ="' + nom + '"]');
+    var ok = !!regles[nom]();
+    bloc.classList.toggle('invalide', !ok);
+    return ok;
+  }
+
+  // La correction efface l'erreur au fil de la saisie
+  form.addEventListener('input', function(e){
+    var bloc = e.target.closest('[data-champ]');
+    if (bloc && bloc.classList.contains('invalide')) verifier(bloc.getAttribute('data-champ'));
+  });
+  form.addEventListener('change', function(e){
+    var bloc = e.target.closest('[data-champ]');
+    if (bloc && bloc.classList.contains('invalide')) verifier(bloc.getAttribute('data-champ'));
+  });
+
+  // Curseur et champ de distance synchronisés
+  var curseur = document.getElementById('rayon-curseur');
+  var km = document.getElementById('rayon-km');
+  function peindre(v){ curseur.style.setProperty('--p', (v / 50 * 100) + '%'); }
+  curseur.addEventListener('input', function(){
+    km.value = curseur.value; curseur.classList.remove('vierge'); peindre(curseur.value);
+    if (curseur.closest('[data-champ]').classList.contains('invalide')) verifier('rayon');
+  });
+  km.addEventListener('input', function(){
+    km.value = km.value.replace(/\D/g, '');
+    var v = km.value === '' ? 0 : Math.min(50, parseInt(km.value, 10));
+    if (km.value !== '' && +km.value > 50) km.value = '50';
+    curseur.value = v; peindre(v); curseur.classList.toggle('vierge', km.value === '');
+  });
+
+  document.getElementById('tout-cocher').addEventListener('click', function(){
+    var t = form.querySelectorAll('input[name="cond"]');
+    for (var i = 0; i < t.length; i++) t[i].checked = true;
+    verifier('conditions');
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var premier = null;
+    Object.keys(regles).forEach(function(nom){
+      if (!verifier(nom) && !premier) premier = form.querySelector('[data-champ="' + nom + '"]');
+    });
+    if (premier){
+      errGlobale.textContent = 'Merci de compléter les champs indiqués en rouge.';
+      errGlobale.style.display = 'block';
+      premier.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    errGlobale.style.display = 'none';
+
+    var n = chiffres(valeur('whatsapp'));
+    var donnees = {
+      societe: valeur('societe'),
+      responsable: valeur('responsable'),
+      siret: chiffres(valeur('siret')),
+      whatsapp: n.length === 9 ? '0' + n : n,
+      ville: valeur('ville'),
+      rayon_km: parseInt(valeur('rayon_km'), 10),
+      vehicule: form.querySelector('input[name="vehicule"]:checked').value,
+      experience: form.querySelector('input[name="experience"]:checked').value,
+      canape: form.querySelector('input[name="canape"]:checked').value,
+      tarif_studio: prix(valeur('tarif_studio')),
+      tarif_2p: prix(valeur('tarif_2p')),
+      tarif_3p: prix(valeur('tarif_3p')),
+      conditions: 'Toutes acceptées',
+      commentaire: valeur('commentaire'),
+      rgpd: 'Oui'
+    };
+
+    btn.disabled = true;
+    btn.textContent = 'Envoi en cours…';
+
+    function ok(){
+      form.style.display = 'none';
+      document.getElementById('merci').style.display = 'block';
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    function ko(){
+      btn.disabled = false;
+      btn.textContent = 'Envoyer ma candidature';
+      errGlobale.textContent = "L'envoi n'a pas fonctionné. Merci de réessayer dans un instant.";
+      errGlobale.style.display = 'block';
+    }
+
+    // Envoi au programme Google du recrutement (les réponses arrivent dans le même Google Sheet).
+    // « text/plain » : envoi simple, accepté par Google sans échange préalable.
+    var delai = (typeof AbortController === 'function') ? new AbortController() : null;
+    if (delai) setTimeout(function(){ delai.abort(); }, 45000);
+    fetch(POINT_D_ENVOI, {
+      signal: delai ? delai.signal : undefined,
+      method: 'POST',
+      headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify(donnees),
+      redirect: 'follow',
+      credentials: 'omit'
+    })
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(rep){ if (rep && rep.ok === true) ok(); else ko(); })
+      .catch(ko);
+  });
+})();
+</script>
+</body>
+</html>

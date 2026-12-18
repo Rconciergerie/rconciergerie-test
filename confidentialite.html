@@ -197,6 +197,21 @@ footer a:hover{text-decoration:underline;}
 .rc-band-r .rc-socials{margin-top:4px;padding-top:14px;border-top:1px solid rgba(13,13,18,0.07);}
 @media(max-width:768px){.rc-band{grid-template-columns:1fr;}.rc-band-l{padding:30px 24px;}.rc-band-r{padding:24px;}.rc-band-wrap{padding:30px 16px 110px;}.rc-band-btn{width:100%;justify-content:center;white-space:nowrap;font-size:0.9rem;padding:15px 16px;}}
 </style>
+<style id="rc-onglet-menage">
+/* Ajout du 17/12/2026 : onglet « Devenir prestataire ménage ». Le menu a un lien de plus :
+   en dessous de 1220 px de large il se replie derrière les trois traits (au lieu de déborder). */
+@media(max-width:1220px){
+  .nav-links{display:none;}
+  .nav-links.nav-open{display:flex;flex-direction:column;position:fixed;top:70px;left:50%;transform:translateX(-50%);
+    background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    border-radius:18px;padding:16px 24px;gap:4px;border:1px solid rgba(13,13,18,0.07);
+    box-shadow:0 8px 30px rgba(0,0,0,0.1);z-index:199;width:264px;}
+  .nav-links.nav-open a{padding:10px 0;border-bottom:1px solid rgba(13,13,18,0.07);font-size:0.9rem;}
+  .nav-links.nav-open a:last-child{border-bottom:none;}
+  .nav-hamburger{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
+  .nav-hamburger span{display:block;width:22px;height:2px;background:#0D0D12;border-radius:2px;}
+}
+</style>
 </head>
 <body>
 
@@ -214,6 +229,7 @@ footer a:hover{text-decoration:underline;}
     <a href="/checklist-equipement">Checklist</a>
     <a href="/#faq">Questions</a>
     <a href="/articles">Articles</a>
+    <a href="/menage">Devenir prestataire ménage</a>
   </div>
   <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('nav-open')" aria-label="Menu">
     <span></span><span></span><span></span>
@@ -283,6 +299,7 @@ footer a:hover{text-decoration:underline;}
       </tbody>
     </table>
     <p style="margin-top:14px;font-size:.83rem;color:var(--muted);">Aucune donnée sensible (santé, origines, opinions politiques…) n'est collectée. Aucune donnée n'est collectée auprès de mineurs de moins de 16 ans.</p>
+    <p style="margin-top:14px;"><strong>Candidatures des prestataires de ménage.</strong> Lorsque vous remplissez le formulaire de la page « <a href="/menage" style="color:#5B2FD4;font-weight:600;">Devenir prestataire ménage</a> », nous collectons les informations que vous y indiquez : nom de la société, nom et prénom du responsable, numéro SIRET ou SIREN, téléphone WhatsApp, ville et distance d'intervention, expérience, matériel, tarifs et message éventuel. Elles servent uniquement à étudier votre candidature et à vous recontacter (base légale : votre consentement, art. 6.1.a RGPD).</p>
   </div>
 
   <!-- 3. Utilisation des données -->
@@ -293,6 +310,7 @@ footer a:hover{text-decoration:underline;}
       <li>Vous adresser des informations et conseils sur la location courte durée</li>
       <li>Vous contacter afin de vous proposer nos services de conciergerie</li>
       <li>Améliorer nos outils et contenus à destination des propriétaires</li>
+      <li>Étudier les candidatures des prestataires de ménage et les recontacter</li>
     </ul>
     <p style="margin-top:12px;">Vos données ne sont <strong>jamais vendues</strong>, louées ou transmises à des tiers à des fins publicitaires.</p>
   </div>
@@ -308,7 +326,7 @@ footer a:hover{text-decoration:underline;}
   <div class="section-block">
     <h2><span class="ico">🌐</span> Hébergement &amp; prestataires techniques</h2>
     <p>Ce site est hébergé par <strong>Netlify, Inc.</strong> (101 2nd Street, San Francisco, CA 94105, États-Unis). Netlify est soumis au cadre UE–États-Unis relatif à la protection des données (Data Privacy Framework), garantissant un niveau de protection adéquat conformément au RGPD.</p>
-    <p>Les soumissions de formulaires sont traitées et stockées par Netlify Forms. Aucune autre plateforme tierce ne reçoit vos données à ce stade. En cas d'évolution (intégration d'un outil d'emailing tel que Brevo), cette politique sera mise à jour en conséquence.</p>
+    <p>Les soumissions de formulaires sont traitées et stockées par Netlify Forms. Les candidatures des prestataires de ménage sont enregistrées dans un tableur Google Sheets (service de Google), auquel seule R Conciergerie a accès. En dehors de ces deux prestataires, aucune plateforme tierce ne reçoit vos données à ce stade. En cas d'évolution (intégration d'un outil d'emailing tel que Brevo), cette politique sera mise à jour en conséquence.</p>
   </div>
 
   <!-- 6. Vos droits -->
@@ -347,7 +365,7 @@ footer a:hover{text-decoration:underline;}
   </div>
 
   <div class="update-note">
-    Politique de confidentialité mise à jour le <strong>25 septembre 2026</strong>.<br>
+    Politique de confidentialité mise à jour le <strong>18 décembre 2026</strong>.<br>
     Toute modification sera publiée sur cette page avec la date de mise à jour.
   </div>
 
